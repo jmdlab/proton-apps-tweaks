@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Proton Tweaks",
+  "version": "1.0.0",
+  "description": "Quality-of-life fixes for Proton apps. Mail: auto-select next message, reading size, compact list, real sender address. Calendar: show all events, ISO dates.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://mail.proton.me/*"],
+      "js": [
+        "content/lib/prefs.js",
+        "content/mail/next-message.js",
+        "content/mail/reading.js",
+        "content/mail/sender-address.js",
+        "content/mail/thread-count.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://mail.proton.me/*"],
+      "js": ["content/mail/reading-main.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://calendar.proton.me/*"],
+      "js": [
+        "content/lib/prefs.js",
+        "content/calendar/untruncate.js",
+        "content/calendar/iso-dates.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

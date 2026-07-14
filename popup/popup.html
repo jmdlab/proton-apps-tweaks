@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Proton Tweaks</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Proton Tweaks</h1>
+    <span class="version">v1.0.0</span>
+  </header>
+
+  <main>
+    <section class="app-group">
+      <h2>Mail</h2>
+
+      <label class="feature" for="nextMessage">
+        <div class="feature-text">
+          <span class="feature-name">Select next message</span>
+          <span class="feature-desc">Keep your place in the list after archive, trash, spam or snooze.</span>
+        </div>
+        <input type="checkbox" id="nextMessage" data-pref="nextMessage" class="switch" />
+      </label>
+
+      <div class="feature feature-slider">
+        <div class="feature-text">
+          <label class="feature-name" for="readingFontScale">Reading size</label>
+          <span class="feature-desc">Scale of the message body when reading.</span>
+        </div>
+        <div class="slider-control">
+          <input type="range" id="readingFontScale" data-pref="readingFontScale"
+                 min="100" max="150" step="10" value="100" />
+          <output for="readingFontScale">100%</output>
+        </div>
+      </div>
+
+      <label class="feature" for="compactList">
+        <div class="feature-text">
+          <span class="feature-name">Compact list</span>
+          <span class="feature-desc">Tighter rows — more messages on screen.</span>
+        </div>
+        <input type="checkbox" id="compactList" data-pref="compactList" class="switch" />
+      </label>
+
+      <label class="feature" for="hideThreadCount">
+        <div class="feature-text">
+          <span class="feature-name">Hide conversation count</span>
+          <span class="feature-desc">Strip the “[N]” prefix from subjects in the list.</span>
+        </div>
+        <input type="checkbox" id="hideThreadCount" data-pref="hideThreadCount" class="switch" />
+      </label>
+
+      <label class="feature" for="showSenderAddress">
+        <div class="feature-text">
+          <span class="feature-name">Real sender address</span>
+          <span class="feature-desc">Show ‹address› next to the display name in the list.</span>
+        </div>
+        <input type="checkbox" id="showSenderAddress" data-pref="showSenderAddress" class="switch" />
+      </label>
+    </section>
+
+    <section class="app-group">
+      <h2>Calendar</h2>
+
+      <label class="feature" for="calendarShowAll">
+        <div class="feature-text">
+          <span class="feature-name">Show all events</span>
+          <span class="feature-desc">No more “N more” in month view — the grid scrolls instead.</span>
+        </div>
+        <input type="checkbox" id="calendarShowAll" data-pref="calendarShowAll" class="switch" />
+      </label>
+
+      <label class="feature" for="calendarIsoDates">
+        <div class="feature-text">
+          <span class="feature-name">ISO 8601 dates</span>
+          <span class="feature-desc">Display full dates as YYYY-MM-DD.</span>
+        </div>
+        <input type="checkbox" id="calendarIsoDates" data-pref="calendarIsoDates" class="switch" />
+      </label>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
