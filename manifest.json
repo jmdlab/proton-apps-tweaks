@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Proton Tweaks",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Quality-of-life fixes for Proton apps. Mail: auto-select next message, reading size, compact list, real sender address. Calendar: show all events, ISO dates.",
   "permissions": ["storage"],
   "content_scripts": [
@@ -27,7 +27,8 @@
       "js": [
         "content/lib/prefs.js",
         "content/calendar/untruncate.js",
-        "content/calendar/iso-dates.js"
+        "content/calendar/iso-dates.js",
+        "content/calendar/today-cell.js"
       ],
       "run_at": "document_idle"
     }

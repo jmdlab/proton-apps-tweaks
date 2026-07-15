@@ -8,6 +8,7 @@ const DEFAULTS = {
   showSenderAddress: true,
   calendarShowAll: true,
   calendarIsoDates: false,
+  calendarTodayCell: true,
 };
 
 const inputs = document.querySelectorAll('[data-pref]');
