@@ -5,3 +5,6 @@ dist/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Social/promo assets & templates (never published)
+promo/
