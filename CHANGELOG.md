@@ -3,6 +3,16 @@
 All notable changes to Proton Tweaks are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](https://semver.org/).
 
+## [1.1.0] — 2026-07-15
+
+### Proton Calendar
+- **Highlight today**: month view tints today's entire cell (rounded, inset,
+  `--interaction-norm` at 11%) instead of Proton's thin ring around the day
+  number alone — the ring is removed. The background column is located by
+  index-matching the `[aria-current="date"]` day-number button inside the same
+  week row (the columns themselves carry no date attribute). On by default,
+  toggleable from the popup.
+
 ## [1.0.0] — 2026-07-14
 
 First public release.

@@ -23,6 +23,7 @@
     showSenderAddress: true,
     calendarShowAll: true,
     calendarIsoDates: false,
+    calendarTodayCell: true,
   };
 
   const alive = () => Boolean(chrome.runtime?.id);

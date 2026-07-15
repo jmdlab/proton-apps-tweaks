@@ -62,6 +62,15 @@ This gives week rows a real min-height (`--pt-week-h`, default 15rem) and
 triggers Proton's own re-measure, so every event renders; the grid scrolls
 vertically. Verified live: 22 "N more" pills → 0, 40 → 74 events rendered.
 
+### Calendar — Highlight today
+
+Proton marks today with a thin ring around the day number — easy to miss when
+scanning the month grid. This tints today's entire cell (rounded, inset,
+Proton's own accent color at 11% opacity, so it follows your theme) and drops
+the ring. The empty background columns carry no date attribute, so today's
+column is found by index-matching the `aria-current="date"` day-number button
+within the same week row; re-applied on React re-renders and month navigation.
+
 ### Calendar — ISO 8601 dates (opt-in)
 
 Rewrites displayed full dates ("mar., 7 juil. 2026") to `2026-07-07`.
@@ -104,6 +113,7 @@ content/
   mail/thread-count.js      Hide the "[N]" conversation count in subjects
   calendar/untruncate.js    Show all events in month view
   calendar/iso-dates.js     ISO 8601 date display
+  calendar/today-cell.js    Highlight today's whole cell in month view
 popup/                      Feature toggles + reading-size slider (storage.sync)
 icons/
 scripts/pack.ps1            Build the store ZIP into dist/ (git-ignored)

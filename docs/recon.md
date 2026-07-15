@@ -46,6 +46,24 @@ main[data-testid="calendar-view:events-area"]
 - Mail + Calendar use `<time>` elements with localized text; titles are localized strings, not ISO. Rewriting to ISO requires parsing localized month names (FR/EN map) or computing from surrounding context. Prefer `<time>` elements: rewrite textContent, keep a `data-pt-original` attr, MutationObserver for churn.
 - Calendar surfaces: day headers ("lun. 30"), event popover date lines, top-bar "juillet 2026" (leave the month title alone).
 
+### Today marker (2026-07-15, month view)
+- Native marker: `button.calendar-monthgrid-day[aria-current="date"]` (day-number
+  row), inner `span.calendar-monthgrid-day-number` with `border: 0.8px solid`
+  primary + primary text — text-only look, easy to miss. **Scope the selector to
+  `.calendar-daygrid`: the mini-calendar also uses `aria-current="date"`.**
+- Week row structure (direct children, in paint order):
+  `.calendar-daygrid-columns` (7 background cells, `pointer-events-none`,
+  `[data-testid="calendar-month-view:day-cell"]`, NO date attribute) →
+  `div.flex` (7 day-number buttons) → `.calendar-daygrid-row` (events).
+  Button index N is pixel-aligned with column index N (verified: x 1158.56 vs
+  1158.90, w 294.26 vs 294.38) → index-match to find today's column.
+- Theming vars available on `:root`: `--interaction-norm` #6d4aff,
+  `--primary` #8a6eff (dark), `--background-norm/-weak/-strong`. `color-mix()`
+  OK (Chromium ≥ 111 required by the extension anyway).
+- Time format: am/pm vs 24h is a **native account setting**
+  (account.proton.me → Langue et heure → Format de l'heure) — never an
+  extension feature. Set to 24h for this user on 2026-07-15.
+
 ## Cross-cutting
 - App locale: French for this user — all detection must be attribute/structure-based.
 - `data-testid` is stable-ish but Proton ships weekly; every feature must fail silent + be individually toggleable.
